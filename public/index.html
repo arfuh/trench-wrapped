@@ -149,9 +149,9 @@ main{position:relative;z-index:0}
     <div class="alt"><button class="link" id="demo" type="button">See a demo first</button><span>No wallet connect. Read-only. Nothing to sign.</span></div>
   </div>
   <div class="fan" aria-hidden="true">
-    <div class="mini m1"><p>$GOOBER took this much off you</p><b style="font-size:30cqw">18.4 SOL</b><p>Dev sold 11 minutes after you bought.</p></div>
+    <div class="mini m1"><p><span class="tk" data-i="1" translate="no">$TROLL</span> took this much off you</p><b style="font-size:30cqw">18.4 SOL</b><p>Dev sold 11 minutes after you bought.</p></div>
     <div class="mini m2"><p>You were wide awake at</p><b style="font-size:36cqw">3am</b><p>Your most-traded hour, every single week.</p></div>
-    <div class="mini m3"><p>$CHONK was your one</p><b style="font-size:44cqw">41x</b><p>In at $12K, out at $490K. Screenshot that.</p></div>
+    <div class="mini m3"><p><span class="tk" data-i="0" translate="no">$FARTCOIN</span> was your one</p><b style="font-size:44cqw">41x</b><p>In at $12K, out at $490K. Screenshot that.</p></div>
   </div>
 </section>
 
@@ -202,7 +202,7 @@ const usd=n=>n>=1e9?'$'+nf(n/1e9,1)+'B':n>=1e6?'$'+nf(n/1e6,1)+'M':n>=1e3?'$'+nf
 const sol=n=>(n<0?'−':'')+nf(Math.abs(n),1)+' SOL';
 function seedOf(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(const ch of s){const c=ch.charCodeAt(0);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);return h1>>>0}
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const A=['CHONK','GOOBER','SLURP','WOBBLE','FROGGO','GRUMP','SNORT','BLOBBY','DORK','ZOINK','HONK','MUNCH','BURP','SQUISH','YAPPY','GREMLIN','NOODLE','PLONK','DINGUS','TATER','GLORP','BIGSAD','WAGMI2','SNOOT','CRUMB','BONGO','JELLO','WHOMP'];
+const A=['FARTCOIN','TROLL','BONK','WIF','POPCAT','PNUT','MOODENG','GOAT','USELESS','CHILLGUY','PENGU','GIGA','SPX','ZEREBRO','FWOG','MEW','RETARDIO','MICHI','BOME','SLERF','ALCH','HOUSE'];
 const TYPES=[
  {n:'The Exit Liquidity',d:'You bought every top so someone else could sell it. A public service, honestly.'},
  {n:'The Sniper',d:'In before the chart even loaded. Out before the dev could blink. Terrifyingly efficient.'},
@@ -367,7 +367,12 @@ document.addEventListener('keydown',e=>{if(!v.classList.contains('on'))return;
 let holdT=0,held=false;story.addEventListener('pointerdown',e=>{if(e.target.closest('.ctrl,.acts')||paused)return;held=false;holdT=setTimeout(()=>{held=true;setPause(true)},280)});
 story.addEventListener('pointerup',()=>{clearTimeout(holdT);if(held)setPause(false)});
 story.addEventListener('click',e=>{if(held&&e.target.closest('.tap')){e.stopPropagation();held=false}},true);
-{const r=rng(7),items=[...A].map(x=>{const up=r()>.35;return `<span${up?'':' class="dn"'}>$${x} ${up?'+':'−'}${nf(up?40+r()*9000:60+r()*39)}%</span>`}).join('');$('#marq').innerHTML=items+items;
+{const r=rng(7);
+ const marq=list=>{const items=list.map(x=>x.ch==null?`<span>$${esc(x.t)}</span>`:`<span${x.ch<0?' class="dn"':''}>$${esc(x.t)} ${x.ch>=0?'+':'\u2212'}${nf(Math.abs(x.ch),Math.abs(x.ch)<10?1:0)}%</span>`).join('');$('#marq').innerHTML=items+items};
+ marq(A.map(t=>({t,ch:null})));
+ // Live trending tokens with 24h change; keeps the static list if it fails
+ fetch('/api/trending').then(r=>r.ok?r.json():null).then(j=>{const tk=j&&j.tokens;if(!tk||tk.length<4)return;marq(tk);
+   const fan=tk.filter(x=>x.t.length<=9);document.querySelectorAll('.tk').forEach(el=>{const x=fan[+el.dataset.i];if(x)el.textContent='$'+x.t})}).catch(()=>{});
  $('#heroart').innerHTML=`<svg viewBox="0 0 1440 420" preserveAspectRatio="none">${candles(r,{n:90,w:1440,y:20,h:390,trend:.015,pump:.12,up:'#2c2c28',dn:'#1f1f1d',cls:''})}</svg>`;}
 try{const last=localStorage.getItem('tw-last');if(last)$('#addr').value=last}catch(e){}
 }

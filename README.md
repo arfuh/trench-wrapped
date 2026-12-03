@@ -38,7 +38,7 @@ Every push to `main` redeploys on its own.
 | Variable | Default | What it does |
 | --- | --- | --- |
 | `HELIUS_API_KEY` | none | Required. Swap history and token metadata |
-| `BIRDEYE_API_KEY` | none | Optional. Price history for the paper-hands card |
+| `BIRDEYE_API_KEY` | none | Optional. Paper-hands price history and the live trending ticker strip on the homepage |
 | `WRAPPED_YEAR` | current year | Which calendar year (UTC) to wrap |
 | `MAX_PAGES` | 40 | Swap pages of 100 to read per wallet |
 | `HELIUS_API_BASE` | `https://api-mainnet.helius-rpc.com` | Helius REST base URL |
