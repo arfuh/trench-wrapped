@@ -86,3 +86,13 @@ test('coins bought before the year (or airdropped) do not create fake wins', () 
   assert.equal(d.ph, null);             // neither coin has complete history
   assert.ok(Math.abs(d.pnl - (3 * (10 / 5e6) - 1)) < 0.01);
 });
+
+test('"your one" is the biggest SOL profit, not the biggest multiple', () => {
+  const s = [
+    tx({ ts: 1, mint: MINT_A, tokens: 1000, solDelta: -0.4 }), tx({ ts: 2, mint: MINT_A, tokens: -1000, solDelta: 0.8 }),   // 2x, +0.4
+    tx({ ts: 3, mint: MINT_B, tokens: 1000, solDelta: -20 }), tx({ ts: 4, mint: MINT_B, tokens: -1000, solDelta: 45 }),    // 2.25x, +25
+  ].map((t) => parseSwap(t, W));
+  const d = analyse(s, { wallet: W, meta: { [MINT_A]: { symbol: 'WRAPPED' }, [MINT_B]: { symbol: 'TROLL' } } });
+  assert.equal(d.win.t, 'TROLL');
+  assert.equal(d.win.sol, 25);
+});
