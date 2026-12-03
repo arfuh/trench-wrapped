@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
-<title>Trench Wrapped</title>
+<title>Trenches Wrapped</title>
 <meta name="description" content="Spotify Wrapped for memecoin trenchers. Paste a Solana wallet, get your year in the trenches.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta property="og:title" content="Trench Wrapped">
+<meta property="og:title" content="Trenches Wrapped">
 <meta property="og:description" content="Paste a Solana wallet. Get your year in the trenches.">
 <meta property="og:image" content="/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Trench Wrapped">
+<meta name="twitter:title" content="Trenches Wrapped">
 <meta name="twitter:description" content="Paste a Solana wallet. Get your year in the trenches.">
 <meta name="twitter:image" content="/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +36,7 @@ button{cursor:pointer;touch-action:manipulation}
 .num{font-variant-numeric:tabular-nums}
 /* landing */
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px max(5vw,16px);padding-top:max(20px,env(safe-area-inset-top))}
-.mark img{border-radius:50%;display:block}.mark{display:flex;align-items:center;gap:12px;font-family:var(--d);font-weight:400;font-size:18px;letter-spacing:-.02em}
+.mark{font-family:var(--d);font-weight:400;font-size:18px;letter-spacing:-.02em}
 .top span{color:var(--mute);font-size:15px}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(24px,5vw,72px) max(5vw,16px) clamp(48px,7vw,110px);max-width:1340px;margin:0 auto}
 h1{font-family:var(--d);font-weight:400;font-size:clamp(44px,6.2vw,96px);line-height:.92;letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
@@ -67,7 +67,7 @@ h2{font-family:var(--d);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-he
 .what li strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em}
 .note{font-size:15px;color:#55534d}
 footer{padding:44px max(5vw,16px) max(44px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
-footer .fbrand{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}footer .fbrand img{width:clamp(48px,7vw,110px);height:auto;border-radius:50%}footer .big{font-family:var(--d);font-weight:400;font-size:clamp(40px,9vw,140px);line-height:.85;letter-spacing:-.05em;color:var(--lime)}
+footer .big{font-family:var(--d);font-weight:400;font-size:clamp(40px,9vw,140px);line-height:.85;letter-spacing:-.05em;color:var(--lime)}
 footer p{margin:0;color:var(--mute);font-size:15px;max-width:26em}
 /* viewer */
 .viewer{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center;overscroll-behavior:contain}
@@ -145,13 +145,13 @@ main{position:relative;z-index:0}
 </style>
 </head>
 <body>
-<header class="top"><div class="mark"><img src="/logo.png" width="40" height="40" alt="" fetchpriority="high">Trench Wrapped</div><span>Solana</span></header>
+<header class="top"><div class="mark">Trenches Wrapped</div><span>Solana</span></header>
 
 <main>
 <section class="hero" aria-labelledby="t"><div class="heroart" id="heroart" aria-hidden="true"></div>
   <div>
     <h1 id="t">Your year in the trenches</h1>
-    <p class="lede">Paste a Solana wallet and get Trench Wrapped: your biggest win, the rug that hurt, the coin you paper-handed and the kind of degen you really are.</p>
+    <p class="lede">Paste a Solana wallet and get Trenches Wrapped: your biggest win, the rug that hurt, the coin you paper-handed and the kind of degen you really are.</p>
     <form id="f" novalidate>
       <label class="sr" for="addr">Solana wallet address</label>
       <input id="addr" name="wallet" type="text" inputmode="text" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste a wallet, e.g. 7xKX…sAsU">
@@ -189,9 +189,9 @@ main{position:relative;z-index:0}
 </section>
 </main>
 
-<footer><div class="fbrand"><img src="/logo.png" width="96" height="96" alt="" loading="lazy"><div class="big">Trench Wrapped</div></div><p>Figures come from on-chain swap data and can miss trades the data provider doesn’t parse. Not financial advice, obviously.</p></footer>
+<footer><div class="big">Trenches Wrapped</div><p>Figures come from on-chain swap data and can miss trades the data provider doesn’t parse. Not financial advice, obviously.</p></footer>
 
-<div class="viewer" id="v" role="dialog" aria-modal="true" aria-label="Your Trench Wrapped">
+<div class="viewer" id="v" role="dialog" aria-modal="true" aria-label="Your Trenches Wrapped">
   <div class="story" id="story">
     <div class="bars" id="bars"></div>
     <div class="ctrl">
@@ -370,7 +370,7 @@ $('#pp').addEventListener('click',()=>setPause(!paused));
 wrap.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;e.stopPropagation();
   if(b.dataset.a==='again'){setPause(false);go(0)}
   else if(b.dataset.a==='new'){close();$('#addr').value='';$('#addr').focus()}
-  else{const L=[`My Trench Wrapped ${D.year}`,'',`${nf(D.trades)} apes into ${nf(D.coins)} coins`];if(D.win)L.push(`Best: $${D.win.t} +${sol(D.win.sol)} (${xs(D.win.x)}x)`);if(D.rug)L.push(`Worst: $${D.rug.t} (${sol(-D.rug.sol)})`);if(D.ph)L.push(`Paper-handed $${D.ph.t} at ${xs(D.ph.sold)}x, it went ${nf(D.ph.peak)}x`);L.push(`Degen hour: ${hr(D.pk)}`,`Type: ${D.type.n}`,`Net: ${D.pnl>=0?'+':''}${sol(D.pnl)}`,'',location.origin);const txt=L.join('\n');
+  else{const L=[`My Trenches Wrapped ${D.year}`,'',`${nf(D.trades)} apes into ${nf(D.coins)} coins`];if(D.win)L.push(`Best: $${D.win.t} +${sol(D.win.sol)} (${xs(D.win.x)}x)`);if(D.rug)L.push(`Worst: $${D.rug.t} (${sol(-D.rug.sol)})`);if(D.ph)L.push(`Paper-handed $${D.ph.t} at ${xs(D.ph.sold)}x, it went ${nf(D.ph.peak)}x`);L.push(`Degen hour: ${hr(D.pk)}`,`Type: ${D.type.n}`,`Net: ${D.pnl>=0?'+':''}${sol(D.pnl)}`,'',location.origin);const txt=L.join('\n');
     try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(err){b.textContent='Copy blocked here'}setTimeout(()=>b.textContent='Copy for X',1800)}});
 document.addEventListener('keydown',e=>{if(!v.classList.contains('on'))return;
   if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}

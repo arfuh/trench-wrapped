@@ -1,4 +1,4 @@
-# Trench Wrapped
+# Trenches Wrapped
 
 Spotify Wrapped for memecoin trenchers. Paste a Solana wallet and get the year as tap-through story cards: how many times you aped, your degen hour, your best trade, the rug, the coin you paper-handed, diamond vs jeet, top coins, trader type and a shareable trench receipt.
 
