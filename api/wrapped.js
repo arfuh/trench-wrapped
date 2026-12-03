@@ -87,15 +87,17 @@ async function birdeye(path, params) {
 async function fetchPaper(cands, yearEnd) {
   if (!BIRDEYE) return {};
   const out = {};
-  await Promise.all(cands.map(async ({ mint, lastSell }) => {
+  // One at a time: Birdeye's free plan allows only about one request a second
+  for (const { mint, lastSell } of cands) {
     const to = Math.min(lastSell + 30 * 86400, yearEnd, Math.floor(Date.now() / 1000));
     const j = await birdeye('/defi/history_price', { address: mint, address_type: 'token', type: '1H', time_from: lastSell, time_to: to });
     const items = j?.data?.items || [];
-    if (items.length < 2) return;
+    if (items.length < 2) { await sleep(1100); continue; }
     const atSell = items[0].value;
     const peak = Math.max(...items.map((i) => i.value));
     if (atSell > 0) out[mint] = { ratio: peak / atSell };
-  }));
+    await sleep(1100);
+  }
   return out;
 }
 
@@ -115,7 +117,7 @@ export default async function handler(req, res) {
     }
     const [{ meta, solUsd }, paper] = await Promise.all([
       fetchMeta(interestingMints(swaps)).catch(() => ({ meta: {}, solUsd: null })),
-      fetchPaper(paperCandidates(swaps), end).catch(() => ({})),
+      fetchPaper(paperCandidates(swaps, 5), end).catch(() => ({})),
     ]);
     const data = analyse(swaps, { wallet, tzOffsetMin: tz, meta, solUsd, paper, yearEnd: end });
     if (!data) return res.status(404).json({ error: 'no_swaps', message: `No memecoin buys found for this wallet in ${YEAR}.` });
