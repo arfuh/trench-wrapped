@@ -1,0 +1,13 @@
+{
+  "name": "trench-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spotify Wrapped for memecoin trenchers. Paste a Solana wallet, get your year.",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
