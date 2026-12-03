@@ -69,3 +69,20 @@ test('symbols are sanitised', () => {
   const d = analyse(s, { wallet: W, meta: { [MINT_A]: { symbol: '<img src=x>' } } });
   assert.equal(d.top[0].t, 'imgsrcx');
 });
+
+test('coins bought before the year (or airdropped) do not create fake wins', () => {
+  // In 2026: buy 1,000 tokens for 1 SOL. Sell 100,000 tokens (99,000 bought in 2025) for 100 SOL.
+  const s = [
+    parseSwap(tx({ ts: 10, mint: MINT_A, tokens: 1000, solDelta: -1 }), W),
+    parseSwap(tx({ ts: 20, mint: MINT_A, tokens: -100000, solDelta: 100 }), W),
+    // rent-only "buy": 5M tokens for 0.002 SOL is a transfer in, not a buy
+    parseSwap(tx({ ts: 30, mint: MINT_B, tokens: 5e6, solDelta: -0.002 }), W),
+    parseSwap(tx({ ts: 40, mint: MINT_B, tokens: -5e6, solDelta: 3 }), W),
+    parseSwap(tx({ ts: 50, mint: MINT_B, tokens: 10, solDelta: -1 }), W),
+  ];
+  assert.equal(s[2], null);
+  const d = analyse(s.filter(Boolean), { wallet: W, paper: { [MINT_A]: { ratio: 4 }, [MINT_B]: { ratio: 4 } } });
+  assert.equal(d.win, null);            // A matched proceeds = 1 SOL -> no profit; B incomplete
+  assert.equal(d.ph, null);             // neither coin has complete history
+  assert.ok(Math.abs(d.pnl - (3 * (10 / 5e6) - 1)) < 0.01);
+});

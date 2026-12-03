@@ -104,6 +104,7 @@ async function fetchPaper(cands, yearEnd) {
 export default async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
   const wallet = (url.searchParams.get('wallet') || '').trim();
+  const debug = url.searchParams.get('debug') === '1';
   const tz = Math.max(-840, Math.min(840, Number(url.searchParams.get('tz')) || 0));
 
   if (!B58.test(wallet)) return res.status(400).json({ error: 'bad_wallet', message: 'That doesn’t look like a Solana address.' });
@@ -119,11 +120,12 @@ export default async function handler(req, res) {
       fetchMeta(interestingMints(swaps)).catch(() => ({ meta: {}, solUsd: null })),
       fetchPaper(paperCandidates(swaps, 5), end).catch(() => ({})),
     ]);
-    const data = analyse(swaps, { wallet, tzOffsetMin: tz, meta, solUsd, paper, yearEnd: end });
+    const data = analyse(swaps, { wallet, tzOffsetMin: tz, meta, solUsd, paper, yearEnd: end, debug });
     if (!data) return res.status(404).json({ error: 'no_swaps', message: `No memecoin buys found for this wallet in ${YEAR}.` });
     data.year = YEAR;
     data.truncated = truncated;
-    res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
+    if (debug) data.parsedSwaps = swaps.length, data.rawTxs = txs.length;
+    res.setHeader('Cache-Control', debug ? 'no-store' : 'public, s-maxage=1800, stale-while-revalidate=86400');
     return res.status(200).json(data);
   } catch (e) {
     const busy = e.status === 429;
